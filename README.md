@@ -47,7 +47,11 @@ development must be done in seperate branches
 - Set URL for media
   - `URL = /media/`
   - `Directory = /home/pyWebShop25/media`
+
+### Pre deploy steps
+
 - run `./startup.sh` this sets up the production environment and makes sure database migrations are in place
+- make sure `.env` has needed vars set
 - as saftey check run `python manage.py check --deploy`
 
 ### make sure this is in the `/var/www/pywebshop25_eu_pythonanywhere_com_wsgi.py` file
@@ -69,4 +73,19 @@ os.environ['DJANGO_SETTINGS_MODULE'] = 'webshop.settings'
 # then:
 from django.core.wsgi import get_wsgi_application
 application = get_wsgi_application()
+```
+
+### example `.env`
+``` bash
+PRODUCTION_ENV=True # or False
+DEBUG=False # or True
+DJANGO_LOGLEVEL=info
+DJANGO_ALLOWED_HOSTS=pyWebShop25.eu.pythonanywhere.com,127.0.0.1 #remove 127.0.0.1 in prod
+#DATABASE_ENGINE=mysql #for mysql
+MYSQL_DB_NAME=pywebshop
+MYSQL_DB_UNAME=webshopdb #check pythonanywhere config
+MYSQL_DB_PASSWORD=<pythonanywhere for pw i think>
+MYSQL_DB_URL= #if using pythonanywhere mysqldb service: username.mysql.eu.pythonanywhere-services.com
+#run command in startup.sh for secretkey
+#SECRET_KEY=.....
 ```
