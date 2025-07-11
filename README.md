@@ -46,7 +46,7 @@ development must be done in seperate branches
   - `Directory = /home/pywebshop25/webshop/static_production`
 - Set URL for media
   - `URL = /media/`
-  - `Directory = /home/pywebshop25/webshop/media
+  - `Directory = /home/pywebshop25/webshop/media`
 - run `./startup.sh` this sets up the production environment and makes sure database migrations are in place
 - as saftey check run `python manage.py check --deploy`
 
